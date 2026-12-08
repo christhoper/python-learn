@@ -1,0 +1,20 @@
+# 只放工具配置。D6 会让你给项目补上 [project] 与构建配置，那时它才变成真正的包。
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["week1_basics"]
+asyncio_mode = "auto"
+addopts = "-q --strict-markers"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
