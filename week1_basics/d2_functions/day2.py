@@ -60,4 +60,6 @@ import time
 from collections.abc import Callable
 
 
-
+data_list = ["C++", "C", "A"]
+data_list.sort(key=lambda item: (item[0], len(item)))
+print(data_list)

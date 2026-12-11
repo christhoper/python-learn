@@ -7,9 +7,9 @@
 注意：本文件里的 raise NotImplementedError 是占位，你替换成实现即可。
 """
 
-# 导入模块，使用模块代码
-import day1
-day1.ap(1) # [1]
+# 导入模块，使用模块代码（同包内要用全路径导入，直接 import day1 会找不到）
+# from week1_basics.d1_syntax import day1
+# day1.ap(1)  # [1]
 
 # 1. 切片：返回最后两个元素（Python 支持负索引，别用下标算长度）
 #    last_two([1, 2, 3, 4]) -> [3, 4]
@@ -117,19 +117,51 @@ print(min_max(max_min))
 # 9. f-string：format_score("hendy", 90) -> "hendy: 90.0 (A)"
 #    规则：>=90 A，>=80 B，>=60 C，其余 D。分数保留 1 位小数
 def format_score(name: str, score: int) -> str:
-    
-    raise NotImplementedError
+    # py3.10才有
+    # match(score):
+    #     case s if s >= 90:
+    #         return f"{name}: {s:.1f} (A)"
+    #     case s if s >= 80:
+    #         return f"{name}: {s:.1f} (B)"
+    #     case s if s >= 60:
+    #         return f"{name}: {s:.1f} (C)"
+    #     case _:
+    #         return f"{name}: {s:.1f} (D)"
+
+    # 传统写法
+    if score >= 90:
+        grade = "A"
+    elif score >= 80:
+        grade = "B"
+    elif score >= 60:
+        grade = "C"
+    else:
+        grade = "D"
+    return f"{name}: {score: .1f} ({grade})"
+
+print(format_score("hendy", 99))
 
 
 # 10. 嵌套推导式：展平二维列表
 def flatten(matrix: list[list[int]]) -> list[int]:
-    raise NotImplementedError
+    return list(zip(*matrix))
 
 
 # 11. 词频统计：只统计字母数字单词，忽略大小写
-#     count_words("Hello, hello world!") -> {"hello": 2, "world": 1}
+#     count_words("Hello, hello world!!") -> {"hello": 2, "world": 1}
 def count_words(text: str) -> dict[str, int]:
-    raise NotImplementedError
+    result: dict[str, int] = {}
+    world1 = ""
+    for char in text.lower() + " ":
+        if char.isalnum():
+            world1 += char
+        elif world1:
+            result[world1] = result.get(world1, 0) + 1
+            world1 = ""
+    return result
+num_count = count_words('Hello, hello world! r r')
+print(f"{num_count}")
+
 
 # 内置函数dir，用于查找模块定义的名称，返回的结果是排序号的
 import sys, collections

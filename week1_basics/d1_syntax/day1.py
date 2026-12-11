@@ -297,11 +297,3 @@ print(f"{transposed3}")  # 输出: [(1, 5, 9), (2, 6, 10), (3, 7, 11), (4, 8, 12
 del words[0]  # 删除第一个元素
 print(f"{words}")  # 输出: ['banana', 'cherry', 'date', 'elderberry', 'fig', 'grape', 'hendy', 'zhang']
 words.remove("fig")  # 删除指定元素
-
-
-# 10. 嵌套推导式：展平二维列表
-def flatten(matrix: list[list[int]]) -> list[int]:
-    return list(zip(*matrix))
-
-test = [[2, 3, 4], [7, 8, 9]]
-print(flatten(test))

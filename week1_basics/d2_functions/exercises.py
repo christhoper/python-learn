@@ -95,4 +95,7 @@ say("你好！")
 # 8. 排序：按分数降序，分数相同按名字升序
 #    sort_by_score([("a", 10), ("b", 30), ("c", 20)]) -> [("b", 30), ("c", 20), ("a", 10)]
 def sort_by_score(rows: list[tuple[str, int]]) -> list[tuple[str, int]]:
-    raise NotImplementedError
+    return sorted(rows, key=lambda r: (-r[1], r[0]))
+
+scores = sort_by_score([("a", 10), ("b", 30), ("a", 30), ("c", 20)])
+print(scores)
