@@ -60,26 +60,39 @@ class Rectangle:
     @property
     def area(self) -> int:
         return self._width * self._height
-        raise NotImplementedError
 
-
+from typing import Self
 # 4. dunder：实现 __add__（逐元素相加）、__eq__、__repr__、__len__
 #    repr(Vector([1, 2])) == "Vector([1, 2])"
 class Vector:
     def __init__(self, items: list[int]) -> None:
-        raise NotImplementedError
+        # 防止实例间共享
+        self.items = list(items)
 
-    def __add__(self, other: "Vector") -> "Vector":
-        raise NotImplementedError
+    def __add__(self, other: Self) -> Self:
+        # 判断两数组维度是否一样
+        if len(self) != len(other):
+            raise "两个数组维度不一样，不能add操作"
+        else:
+            return Vector([a + b for a, b in zip(self.items, other.items)])
 
     def __eq__(self, other: object) -> bool:
-        raise NotImplementedError
+        # 判断两数组维度是否一样
+        if not isinstance(other, Vector):
+            return NotImplemented
+        else:
+            return self.items == other.items
 
+    # 将对象地址值显示为具体内容，dataClass内部帮实现好了
     def __repr__(self) -> str:
-        raise NotImplementedError
+        return f"Vector({self.items!r})"
+
 
     def __len__(self) -> int:
-        raise NotImplementedError
+        return len(self.items)
+
+    def __lt__(self, other: "Vector") -> bool:
+        return self.items < other.items
 
     # 5. classmethod 工厂：Vector.from_string("1,2,3") -> Vector([1, 2, 3])
     @classmethod
